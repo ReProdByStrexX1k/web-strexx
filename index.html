@@ -5,27 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0b0b0b">
     <meta name="description" content="Galería de edits y montajes de ReProdByStrexX: streamers, MMA y adrenalina en video vertical.">
+    <meta name="google-site-verification" content="ZOAQTwbeXZLr8SkK_WGMv6p5YYsqBRMFJ22ToJeQ9kk" />
     <meta property="og:title" content="ReprodByStrexx | Galería de Edits & Montajes">
     <meta property="og:description" content="Mis edits destacados y mi colección completa en TikTok.">
     <meta property="og:type" content="website">
     <title>ReprodByStrexx | Galería Digital de Edits & Montajes</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23e60000'/%3E%3Ctext x='32' y='47' font-size='40' font-weight='900' text-anchor='middle' fill='white' font-family='Arial'%3ES%3C/text%3E%3C/svg%3E">
 
-    <!-- Conexiones tempranas a los CDN -->
     <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <!-- ============================================================
-         MOTOR DE DESCARGA: corre ANTES de cargar Tailwind, fuentes e
-         iconos, así los videos ya se están bajando mientras la página
-         se dibuja. Se descargan en paralelo, se guardan en memoria
-         (blob) y en Cache Storage para que la próxima visita sea instantánea.
-         ============================================================ -->
     <script>
     (function () {
-        // Si reemplazas o cambias un video, cambia esta versión para forzar la descarga nueva.
         var VERSION = "2026-11-06";
         var CACHE_NAME = "strexx-videos-" + VERSION;
 
@@ -38,7 +31,6 @@
               file: "reprodbystrexx - 7433487144175340805.mp4" }
         ];
 
-        // Ahorro de datos o red 2G: no precargar, bajar solo al tocar.
         var conn = navigator.connection || {};
         var LITE = !!(conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ""));
 
@@ -120,11 +112,8 @@
 
         window.StrexxVideos = { catalog: CATALOG, store: store, start: start, lite: LITE };
 
-        // Pedir al navegador que no borre los videos guardados.
         try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
 
-        // Arrancar TODAS las descargas en paralelo desde el primer milisegundo.
-        // El primer video va con prioridad alta porque es el que se ve primero.
         if (!LITE) {
             CATALOG.forEach(function (v, i) { start(v, i === 0 ? "high" : "auto"); });
         }
@@ -133,9 +122,8 @@
 
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Iconos y fuentes sin bloquear el dibujado de la página -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;0,900;1,900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="screen" onload="this.media='all'">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;0,900;1,900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" media="screen" onload="this.media='all'">
     <noscript>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
         <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;0,900;1,900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -190,7 +178,6 @@
         .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #e60000; }
         video::-webkit-media-controls { display: none !important; }
 
-        /* Efecto de carga mientras el video se descarga */
         .skeleton {
             background: linear-gradient(110deg, #141414 30%, #232323 45%, #141414 60%);
             background-size: 200% 100%;
@@ -199,7 +186,6 @@
         }
         @keyframes shimmer { to { background-position: -200% 0; } }
 
-        /* Dibuja las secciones de abajo solo cuando se acerca el scroll */
         .defer-render { content-visibility: auto; contain-intrinsic-size: 1px 800px; }
 
         @media (prefers-reduced-motion: reduce) {
@@ -209,7 +195,6 @@
 </head>
 <body class="custom-scrollbar selection:bg-ufcRed selection:text-white">
 
-    <!-- NAVEGACIÓN -->
     <nav class="fixed top-0 left-0 w-full z-40 bg-darkBg/90 backdrop-blur-md border-b border-borderDark transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <a href="#" class="flex items-center gap-3 group">
@@ -244,7 +229,6 @@
         </div>
     </nav>
 
-    <!-- HERO -->
     <section class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 overflow-hidden">
         <div class="absolute inset-0 bg-[radial-gradient(#1f1f1f_1px,transparent_1px)] [background-size:24px_24px] opacity-30"></div>
         <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-ufcRed/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -295,7 +279,6 @@
         </div>
     </section>
 
-    <!-- COLECCIÓN -->
     <section id="coleccion" class="py-20 px-4 max-w-7xl mx-auto relative">
         <div class="text-center space-y-4 mb-12">
             <h2 class="font-heading font-black text-3xl sm:text-5xl uppercase tracking-tight">
@@ -325,7 +308,6 @@
         </div>
     </section>
 
-    <!-- SOBRE MÍ -->
     <section id="filosofia" class="defer-render py-20 px-4 bg-cardBg/40 border-y border-borderDark relative overflow-hidden">
         <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
@@ -387,7 +369,6 @@
         </div>
     </section>
 
-    <!-- BUZÓN DE IDEAS -->
     <section id="comunidad" class="defer-render py-20 px-4 max-w-4xl mx-auto">
         <div class="bg-cardBg border border-borderDark rounded-3xl p-6 sm:p-10 relative overflow-hidden">
             <div class="text-center space-y-3 mb-10">
@@ -431,7 +412,6 @@
         </div>
     </section>
 
-    <!-- FOOTER -->
     <footer class="bg-darkBg border-t border-borderDark py-12 px-4">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
             <div>
@@ -454,7 +434,6 @@
         </div>
     </footer>
 
-    <!-- MODAL DE VIDEO -->
     <div id="video-modal" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl hidden flex items-center justify-center p-2 sm:p-4">
         <div class="relative w-full max-w-md bg-cardBg border border-borderDark rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
             <div class="flex items-center justify-between px-4 py-3 border-b border-borderDark bg-darkBg">
@@ -481,7 +460,6 @@
                     </div>
                 </div>
 
-                <!-- Barra fina de progreso de reproducción -->
                 <div class="absolute bottom-0 left-0 w-full h-1 bg-white/10 pointer-events-none">
                     <div id="playbar" class="h-full bg-ufcRed" style="width:0%"></div>
                 </div>
@@ -522,7 +500,6 @@
             return s.total ? Math.min(100, Math.floor(s.loaded / s.total * 100)) : null;
         }
 
-        /* ---------- TARJETAS ---------- */
         function renderCards() {
             grid.innerHTML = '';
             catalog.forEach(function (v) {
@@ -591,14 +568,12 @@
                     c.thumb.src = byId[id].url + '#t=0.5';
                 }
             } else {
-                // idle (modo ahorro de datos)
                 c.chip.textContent = 'Toca para reproducir';
                 c.barWrap.style.opacity = '0';
                 c.skeleton.style.animation = 'none';
             }
         }
 
-        /* ---------- PROGRESO (agrupado por frame para no gastar batería) ---------- */
         var dirty = {}, raf = 0;
         window.addEventListener('strexx:video', function (e) {
             dirty[e.detail.id] = 1;
@@ -611,14 +586,12 @@
             });
         });
 
-        // Reintentar descargas fallidas cuando vuelva el internet
         window.addEventListener('online', function () {
             catalog.forEach(function (v) {
                 if (store[v.id].status === 'error') { store[v.id].promise = null; V.start(v, 'auto'); }
             });
         });
 
-        /* ---------- MODAL ---------- */
         function setLoader(show, text) {
             loader.classList.toggle('hidden', !show);
             if (text !== undefined) loaderText.textContent = text;
@@ -644,10 +617,9 @@
         async function attach(v, token) {
             var s = store[v.id];
             if (s.status === 'idle') V.start(v, 'high');
-            // Espera la descarga que ya viene en curso (no se baja dos veces).
             if (s.promise) { try { await s.promise; } catch (e) {} }
             if (token !== openToken || !modalOpen) return;
-            modalVideo.src = s.blobUrl || v.url;   // si falló, reproduce directo desde la red
+            modalVideo.src = s.blobUrl || v.url;
             tryPlay();
         }
 
@@ -664,7 +636,6 @@
             videoModal.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
 
-            // Botón "atrás" del celular cierra el video en vez de salir de la página
             try { history.pushState({ m: 1 }, ''); } catch (e) {}
 
             setLoader(store[v.id].status !== 'ready', '');
@@ -697,7 +668,6 @@
         modalCloseBtn.addEventListener('click', function () { closeModal(); });
         videoModal.addEventListener('click', function (e) { if (e.target === videoModal) closeModal(); });
 
-        // Estado del reproductor
         modalVideo.addEventListener('waiting', function () { if (modalOpen) setLoader(true, ''); });
         modalVideo.addEventListener('canplay', function () { setLoader(false); });
         modalVideo.addEventListener('playing', function () { setLoader(false); pauseIcon.classList.add('hidden'); });
@@ -707,7 +677,6 @@
             }
         });
 
-        // Si el video en memoria falla, reintenta directo desde la red (una sola vez)
         modalVideo.addEventListener('error', function () {
             if (!modalOpen || modalVideo.dataset.fb === '1' || !modalVideo.getAttribute('src')) return;
             modalVideo.dataset.fb = '1';
@@ -716,7 +685,6 @@
             tryPlay();
         });
 
-        // Tocar el video = pausar / reproducir
         modalVideo.addEventListener('click', function () {
             if (modalVideo.paused) {
                 tryPlay();
@@ -727,13 +695,11 @@
             }
         });
 
-        /* ---------- MENÚ ---------- */
         mobileMenuBtn.addEventListener('click', function () { mobileMenu.classList.toggle('hidden'); });
         mobileLinks.forEach(function (link) {
             link.addEventListener('click', function () { mobileMenu.classList.add('hidden'); });
         });
 
-        /* ---------- FORMULARIO ---------- */
         var form = document.getElementById('suggestion-form');
         var formSuccess = document.getElementById('form-success');
 
@@ -751,9 +717,8 @@
             form.reset();
         });
 
-        /* ---------- INICIO ---------- */
         renderCards();
-        catalog.forEach(function (v) { paint(v.id); }); // la descarga ya empezó en el <head>
+        catalog.forEach(function (v) { paint(v.id); });
     })();
     </script>
 </body>
